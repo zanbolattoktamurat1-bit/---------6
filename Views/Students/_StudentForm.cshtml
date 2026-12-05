@@ -1,0 +1,73 @@
+@model тапсырма_6.ViewModels.StudentFormViewModel
+@{
+    var isEdit = Model.Id > 0;
+}
+
+<section class="page-heading">
+    <div><div class="eyebrow">СТУДЕНТТЕР / @(isEdit ? "ӨҢДЕУ" : "ЖАҢА ПРОФИЛЬ")</div><h1>@ViewData["FormTitle"]</h1><p>@ViewData["FormDescription"]</p></div>
+    <a class="btn btn-light app-secondary" asp-action="Index">← Тізімге қайту</a>
+</section>
+
+<form asp-action="@(isEdit ? "Edit" : "Create")" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" class="panel form-panel">
+    <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+    <div class="form-layout">
+        <div class="form-fields">
+            <div class="form-section-title"><span>01</span><div><h2>Жеке ақпарат</h2><p>Студенттің негізгі деректерін енгізіңіз.</p></div></div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="FirstName" class="form-label"></label>
+                    <input asp-for="FirstName" class="form-control app-input" placeholder="Мысалы, Айдана" autocomplete="given-name" />
+                    <span asp-validation-for="FirstName" class="field-error"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="LastName" class="form-label"></label>
+                    <input asp-for="LastName" class="form-control app-input" placeholder="Мысалы, Серік" autocomplete="family-name" />
+                    <span asp-validation-for="LastName" class="field-error"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Specialty" class="form-label"></label>
+                    <input asp-for="Specialty" class="form-control app-input" placeholder="Мысалы, Ақпараттық жүйелер" />
+                    <span asp-validation-for="Specialty" class="field-error"></span>
+                </div>
+            </div>
+            <div class="form-section-title contact-title"><span>02</span><div><h2>Байланыс деректері</h2><p>Хабарласу үшін қолданылады.</p></div></div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control app-input" placeholder="student@example.com" autocomplete="email" />
+                    <span asp-validation-for="Email" class="field-error"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="PhoneNumber" class="form-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control app-input" placeholder="+7 700 000 00 00" autocomplete="tel" />
+                    <span asp-validation-for="PhoneNumber" class="field-error"></span>
+                </div>
+            </div>
+        </div>
+        <aside class="upload-card">
+            <div class="form-section-title"><span>03</span><div><h2>Профиль суреті</h2><p>Сурет қосу міндетті емес.</p></div></div>
+            <div class="upload-preview">
+                <img id="image-preview" src="@(string.IsNullOrEmpty(Model.ExistingImagePath) ? Url.Content("~/images/avatar-placeholder.svg") : Url.Content($"~/{Model.ExistingImagePath}"))" alt="Профиль суретінің алдын ала көрінісі" />
+            </div>
+            <label asp-for="ProfileImage" class="form-label upload-label"></label>
+            <input asp-for="ProfileImage" class="form-control app-input file-input" type="file" accept="image/jpeg,image/png" />
+            <span asp-validation-for="ProfileImage" class="field-error"></span>
+            <div class="upload-hint"><span>ⓘ</span> JPG немесе PNG · ең көбі 2 МБ</div>
+            @if (isEdit)
+            {
+                <p class="upload-small">Жаңа сурет таңдалмаса, қолданыстағы сурет сақталады.</p>
+            }
+            <div class="security-note"><span>✓</span> Файлдың өлшемі мен нақты форматы серверде тексеріледі.</div>
+        </aside>
+    </div>
+    <input asp-for="Id" type="hidden" />
+    <div class="form-actions">
+        <a class="btn btn-light app-secondary" asp-action="Index">Болдырмау</a>
+        <button type="submit" class="btn btn-primary app-primary">@(isEdit ? "Өзгерістерді сақтау" : "Студентті сақтау") <span>→</span></button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/student-form.js" asp-append-version="true"></script>
+}

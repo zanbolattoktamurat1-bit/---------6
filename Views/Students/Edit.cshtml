@@ -1,0 +1,7 @@
+@model тапсырма_6.ViewModels.StudentFormViewModel
+@{
+    ViewData["Title"] = "Студентті өңдеу";
+    ViewData["FormTitle"] = "Профильді өңдеу";
+    ViewData["FormDescription"] = $"{Model.FirstName} {Model.LastName} деректерін жаңартыңыз.";
+}
+<partial name="_StudentForm" model="Model" />

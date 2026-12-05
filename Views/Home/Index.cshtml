@@ -1,0 +1,107 @@
+@model тапсырма_6.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Басты бет";
+    var maxSpecialtyCount = Math.Max(1, Model.SpecialtyCounts.Select(item => item.Count).DefaultIfEmpty(1).Max());
+}
+
+<section class="page-heading">
+    <div>
+        <div class="eyebrow">ҚОШ КЕЛДІҢІЗ</div>
+        <h1>Басты бет</h1>
+        <p>Студенттер туралы ақпарат пен негізгі көрсеткіштер бір жерде.</p>
+    </div>
+    <a class="btn btn-primary app-primary" asp-controller="Students" asp-action="Create"><span class="button-plus">＋</span> Студент қосу</a>
+</section>
+
+<section class="stats-grid" aria-label="Жалпы статистика">
+    <article class="stat-card">
+        <div class="stat-card-top"><span class="stat-icon icon-blue">♧</span><span class="stat-trend">Жалпы</span></div>
+        <div class="stat-value">@Model.TotalStudents</div>
+        <div class="stat-label">Студент саны</div>
+        <div class="stat-foot"><span class="status-dot"></span>Жүйедегі барлық студент</div>
+    </article>
+    <article class="stat-card">
+        <div class="stat-card-top"><span class="stat-icon icon-violet">▦</span><span class="stat-trend">Бағыттар</span></div>
+        <div class="stat-value">@Model.SpecialtyCounts.Count</div>
+        <div class="stat-label">Мамандық саны</div>
+        <div class="stat-foot">Оқу бағдарламалары бойынша</div>
+    </article>
+    <article class="stat-card">
+        <div class="stat-card-top"><span class="stat-icon icon-green">◷</span><span class="stat-trend">Соңғысы</span></div>
+        <div class="stat-value">@Model.RecentStudents.Count</div>
+        <div class="stat-label">Соңғы студенттер</div>
+        <div class="stat-foot">Жүйеге енгізілген жазбалар</div>
+    </article>
+</section>
+
+<section class="dashboard-grid">
+    <article class="panel specialty-panel">
+        <div class="panel-heading">
+            <div><h2>Мамандықтар бойынша</h2><p>Студенттердің бағыттарға бөлінуі</p></div>
+            <span class="panel-icon">▥</span>
+        </div>
+        @if (Model.SpecialtyCounts.Count == 0)
+        {
+            <div class="empty-inline">Статистика әзірге жоқ.</div>
+        }
+        else
+        {
+            <div class="specialty-list">
+                @foreach (var item in Model.SpecialtyCounts)
+                {
+                    var width = Math.Max(7, item.Count * 100 / maxSpecialtyCount);
+                    <a class="specialty-row" asp-controller="Students" asp-action="Index" asp-route-searchString="@item.Specialty">
+                        <div class="specialty-row-head"><span>@item.Specialty</span><strong>@item.Count</strong></div>
+                        <div class="progress-track"><span style="width: @width%"></span></div>
+                    </a>
+                }
+            </div>
+        }
+    </article>
+
+    <article class="panel quick-panel">
+        <div class="panel-heading">
+            <div><h2>Жылдам әрекеттер</h2><p>Күнделікті жұмысты жеңілдетіңіз</p></div>
+        </div>
+        <a class="quick-action" asp-controller="Students" asp-action="Index">
+            <span class="quick-icon quick-blue">▤</span><span><strong>Студенттер тізімі</strong><small>Іздеу және басқару</small></span><b>→</b>
+        </a>
+        <a class="quick-action" asp-controller="Students" asp-action="Create">
+            <span class="quick-icon quick-green">＋</span><span><strong>Жаңа студент</strong><small>Жаңа профиль тіркеу</small></span><b>→</b>
+        </a>
+        <div class="secure-note"><span>◈</span><div><strong>Деректер қорғалған</strong><small>Жүктелген файлдар түрі тексеріледі.</small></div></div>
+    </article>
+</section>
+
+<section class="panel recent-panel">
+    <div class="panel-heading recent-heading">
+        <div><h2>Соңғы студенттер</h2><p>Жүйеге соңғы енгізілген профильдер</p></div>
+        <a class="text-link" asp-controller="Students" asp-action="Index">Барлығын көру <span>→</span></a>
+    </div>
+    @if (Model.RecentStudents.Count == 0)
+    {
+        <div class="empty-state"><div class="empty-icon">▤</div><h3>Әзірге студент жоқ</h3><p>Бірінші студентті қосып, тізімді бастаңыз.</p><a class="btn btn-primary app-primary" asp-controller="Students" asp-action="Create">Студент қосу</a></div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table student-table recent-table">
+                <thead><tr><th>СТУДЕНТ</th><th>МАМАНДЫҒЫ</th><th>ЭЛЕКТРОНДЫҚ ПОШТА</th><th></th></tr></thead>
+                <tbody>
+                @foreach (var student in Model.RecentStudents)
+                {
+                    <tr>
+                        <td><a class="student-cell" asp-controller="Students" asp-action="Details" asp-route-id="@student.Id">
+                            <img class="avatar avatar-small" src="@(string.IsNullOrEmpty(student.ProfileImagePath) ? Url.Content("~/images/avatar-placeholder.svg") : Url.Content($"~/{student.ProfileImagePath}"))" alt="" />
+                            <span><strong>@student.FirstName @student.LastName</strong><small>Студент</small></span>
+                        </a></td>
+                        <td><span class="specialty-tag">@student.Specialty</span></td>
+                        <td class="muted-cell">@student.Email</td>
+                        <td><a class="row-arrow" asp-controller="Students" asp-action="Details" asp-route-id="@student.Id" aria-label="Профильді ашу">→</a></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

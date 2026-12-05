@@ -1,0 +1,94 @@
+@model тапсырма_6.ViewModels.StudentListViewModel
+@{
+    ViewData["Title"] = "Студенттер";
+    var firstRow = Model.TotalCount == 0 ? 0 : (Model.PageNumber - 1) * 5 + 1;
+    var lastRow = Math.Min(Model.PageNumber * 5, Model.TotalCount);
+}
+
+<section class="page-heading">
+    <div><div class="eyebrow">ДЕРЕКҚОР</div><h1>Студенттер</h1><p>Студент профильдерін іздеңіз және басқарыңыз.</p></div>
+    <a class="btn btn-primary app-primary" asp-action="Create"><span class="button-plus">＋</span> Студент қосу</a>
+</section>
+
+<section class="panel list-panel">
+    <div class="list-toolbar">
+        <div><h2>Студенттер тізімі</h2><p>Барлығы <strong>@Model.TotalCount</strong> студент</p></div>
+        <form class="search-form" asp-action="Index" method="get" role="search">
+            <span class="search-symbol">⌕</span>
+            <input type="search" name="searchString" value="@Model.SearchString" placeholder="Аты, тегі немесе мамандығы..." aria-label="Студенттерді іздеу" />
+            @if (!string.IsNullOrWhiteSpace(Model.SearchString))
+            {
+                <a class="clear-search" asp-action="Index" title="Іздеуді тазалау">×</a>
+            }
+            <button type="submit" class="btn-search">Іздеу</button>
+        </form>
+    </div>
+
+    @if (Model.Students.Count == 0)
+    {
+        <div class="empty-state search-empty">
+            <div class="empty-icon">⌕</div>
+            <h3>@(string.IsNullOrWhiteSpace(Model.SearchString) ? "Студенттер әлі қосылмаған" : "Іздеу нәтижесі табылмады")</h3>
+            <p>@(string.IsNullOrWhiteSpace(Model.SearchString) ? "Жаңа профиль қосу арқылы бастаңыз." : $"«{Model.SearchString}» бойынша еш нәтиже жоқ. Басқа сөзбен іздеп көріңіз.")</p>
+            @if (string.IsNullOrWhiteSpace(Model.SearchString))
+            {
+                <a class="btn btn-primary app-primary" asp-action="Create">Студент қосу</a>
+            }
+            else
+            {
+                <a class="text-link" asp-action="Index">Іздеуді тазалау →</a>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table student-table">
+                <thead><tr><th>СТУДЕНТ</th><th>МАМАНДЫҒЫ</th><th>ЭЛЕКТРОНДЫҚ ПОШТА</th><th>ТЕЛЕФОН</th><th class="text-end">ӘРЕКЕТ</th></tr></thead>
+                <tbody>
+                @foreach (var student in Model.Students)
+                {
+                    <tr>
+                        <td><a class="student-cell" asp-action="Details" asp-route-id="@student.Id">
+                            <img class="avatar avatar-small" src="@(string.IsNullOrEmpty(student.ProfileImagePath) ? Url.Content("~/images/avatar-placeholder.svg") : Url.Content($"~/{student.ProfileImagePath}"))" alt="" />
+                            <span><strong>@student.FirstName @student.LastName</strong><small>ID: @student.Id.ToString("D4")</small></span>
+                        </a></td>
+                        <td><span class="specialty-tag">@student.Specialty</span></td>
+                        <td class="muted-cell">@student.Email</td>
+                        <td class="muted-cell">@student.PhoneNumber</td>
+                        <td class="text-end">
+                            <div class="table-actions">
+                                <a class="action-link" asp-action="Details" asp-route-id="@student.Id" title="Профиль">Көру</a>
+                                <a class="action-link" asp-action="Edit" asp-route-id="@student.Id" title="Өңдеу">Өңдеу</a>
+                                <a class="action-link action-danger" asp-action="Delete" asp-route-id="@student.Id" title="Жою">Жою</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <div class="pagination-wrap">
+            <span class="pagination-summary">@firstRow–@lastRow / @Model.TotalCount студент</span>
+            @if (Model.TotalPages > 1)
+            {
+                <nav aria-label="Студенттер тізімінің беттері">
+                    <ul class="pagination app-pagination">
+                        <li class="page-item @(Model.PageNumber <= 1 ? "disabled" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-searchString="@Model.SearchString" asp-route-pageNumber="@(Model.PageNumber - 1)" aria-label="Алдыңғы бет">‹</a>
+                        </li>
+                        @for (var pageIndex = 1; pageIndex <= Model.TotalPages; pageIndex++)
+                        {
+                            <li class="page-item @(pageIndex == Model.PageNumber ? "active" : "")">
+                                <a class="page-link" asp-action="Index" asp-route-searchString="@Model.SearchString" asp-route-pageNumber="@pageIndex">@pageIndex</a>
+                            </li>
+                        }
+                        <li class="page-item @(Model.PageNumber >= Model.TotalPages ? "disabled" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-searchString="@Model.SearchString" asp-route-pageNumber="@(Model.PageNumber + 1)" aria-label="Келесі бет">›</a>
+                        </li>
+                    </ul>
+                </nav>
+            }
+        </div>
+    }
+</section>

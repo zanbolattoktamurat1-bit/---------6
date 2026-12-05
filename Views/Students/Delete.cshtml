@@ -1,0 +1,21 @@
+@model тапсырма_6.Models.Student
+@{
+    ViewData["Title"] = "Студентті жою";
+}
+<section class="page-heading">
+    <div><div class="eyebrow">СТУДЕНТТЕР / ЖОЮ</div><h1>Студентті жою</h1><p>Бұл әрекетті кейін қайтару мүмкін емес.</p></div>
+    <a class="btn btn-light app-secondary" asp-action="Details" asp-route-id="@Model.Id">← Профильге қайту</a>
+</section>
+<section class="panel delete-panel">
+    <div class="delete-warning">!</div>
+    <h2>Профильді жоюға сенімдісіз бе?</h2>
+    <p>Төмендегі студент пен оған тиесілі профиль суреті жүйеден жойылады.</p>
+    <div class="delete-student">
+        <img class="avatar" src="@(string.IsNullOrEmpty(Model.ProfileImagePath) ? Url.Content("~/images/avatar-placeholder.svg") : Url.Content($"~/{Model.ProfileImagePath}"))" alt="" />
+        <div><strong>@Model.FirstName @Model.LastName</strong><small>@Model.Specialty · @Model.Email</small></div>
+    </div>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="delete-actions">
+        <a class="btn btn-light app-secondary" asp-action="Details" asp-route-id="@Model.Id">Болдырмау</a>
+        <button type="submit" class="btn btn-danger">Иә, жою</button>
+    </form>
+</section>

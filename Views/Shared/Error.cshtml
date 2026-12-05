@@ -1,0 +1,14 @@
+@model тапсырма_6.Models.ErrorViewModel
+@{
+    ViewData["Title"] = "Қате";
+}
+<section class="panel error-panel">
+    <div class="empty-icon">!</div>
+    <h1>Сұрауды орындау мүмкін болмады</h1>
+    <p>Күтпеген қате орын алды. Қайталап көріңіз немесе жүйе әкімшісіне хабарласыңыз.</p>
+    @if (Model.ShowRequestId)
+    {
+        <small>Сұрау ID: <code>@Model.RequestId</code></small>
+    }
+    <a class="btn btn-primary app-primary" asp-controller="Home" asp-action="Index">Басты бетке қайту</a>
+</section>

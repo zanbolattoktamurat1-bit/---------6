@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>@ViewData["Title"] · Student Management</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark">S</span>
+                <span><strong>Student</strong><small>БАСҚАРУ ЖҮЙЕСІ</small></span>
+            </a>
+            <div class="nav-caption">НЕГІЗГІ МӘЗІР</div>
+            <nav class="side-nav" aria-label="Негізгі навигация">
+                <a class="side-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")"
+                   asp-controller="Home" asp-action="Index"><span class="nav-icon">⌂</span>Басты бет</a>
+                <a class="side-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Students" ? "active" : "")"
+                   asp-controller="Students" asp-action="Index"><span class="nav-icon">▤</span>Студенттер</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="sidebar-note">
+                    <span class="note-icon">✓</span>
+                    <div><strong>Оқу жылы 2026–27</strong><small>Деректер жүйеде сақталады</small></div>
+                </div>
+                <div class="sidebar-version">Student Management <span>v1.0</span></div>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <button class="menu-toggle" type="button" aria-label="Мәзірді ашу" aria-controls="sidebar" aria-expanded="false">☰</button>
+                <div class="topbar-title">Студенттерді басқару <span>/</span> <strong>@ViewData["Title"]</strong></div>
+                <div class="topbar-right">
+                    <span class="today-label">@DateTime.Now.ToString("dd.MM.yyyy")</span>
+                    <span class="admin-avatar">Ә</span>
+                    <div class="admin-copy"><strong>Әкімші</strong><small>Жүйе басқарушысы</small></div>
+                </div>
+            </header>
+
+            <main class="page-content">
+                @if (TempData["Success"] is string successMessage)
+                {
+                    <div class="alert alert-success alert-dismissible fade show app-alert" role="alert">
+                        <span class="alert-check">✓</span>@successMessage
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Жабу"></button>
+                    </div>
+                }
+                @RenderBody()
+            </main>
+            <footer class="page-footer"><span>© 2026 Student Management System</span><span>Оқу орнының ақпараттық жүйесі</span></footer>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

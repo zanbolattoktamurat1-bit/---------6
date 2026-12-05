@@ -1,0 +1,37 @@
+@model тапсырма_6.Models.Student
+@{
+    ViewData["Title"] = "Студент профилі";
+    var imageUrl = string.IsNullOrEmpty(Model.ProfileImagePath) ? Url.Content("~/images/avatar-placeholder.svg") : Url.Content($"~/{Model.ProfileImagePath}");
+}
+<section class="page-heading">
+    <div><div class="eyebrow">СТУДЕНТТЕР / ПРОФИЛЬ</div><h1>Студент профилі</h1><p>Жеке ақпарат пен байланыс деректері.</p></div>
+    <div class="heading-actions">
+        <a class="btn btn-light app-secondary" asp-action="Index">← Тізім</a>
+        <a class="btn btn-primary app-primary" asp-action="Edit" asp-route-id="@Model.Id">Өңдеу <span>↗</span></a>
+    </div>
+</section>
+<section class="panel profile-panel">
+    <div class="profile-cover"></div>
+    <div class="profile-body">
+        <img class="profile-avatar" src="@imageUrl" alt="@Model.FirstName @Model.LastName профиль суреті" />
+        <div class="profile-main">
+            <span class="profile-status"><i></i> Белсенді студент</span>
+            <h2>@Model.FirstName @Model.LastName</h2>
+            <p>@Model.Specialty</p>
+        </div>
+        <span class="profile-id">ID: @Model.Id.ToString("D4")</span>
+    </div>
+    <div class="profile-details">
+        <div class="detail-title">БАЙЛАНЫС АҚПАРАТЫ</div>
+        <div class="detail-grid">
+            <div class="detail-item"><span class="detail-icon">✉</span><div><small>Электрондық пошта</small><strong>@Model.Email</strong></div></div>
+            <div class="detail-item"><span class="detail-icon">⌕</span><div><small>Телефон нөмірі</small><strong>@Model.PhoneNumber</strong></div></div>
+            <div class="detail-item"><span class="detail-icon">▦</span><div><small>Мамандығы</small><strong>@Model.Specialty</strong></div></div>
+            <div class="detail-item"><span class="detail-icon">♙</span><div><small>Аты-жөні</small><strong>@Model.FirstName @Model.LastName</strong></div></div>
+        </div>
+    </div>
+    <div class="profile-footer">
+        <a class="action-link action-danger" asp-action="Delete" asp-route-id="@Model.Id">Студентті жою</a>
+        <a class="btn btn-primary app-primary" asp-action="Edit" asp-route-id="@Model.Id">Профильді өңдеу</a>
+    </div>
+</section>
